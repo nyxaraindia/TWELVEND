@@ -2,22 +2,23 @@
 from PIL import Image
 from pathlib import Path
 
-texture_folder = Path("../Textures/black_slate")
+texture_folder = Path("../Textures/Marble001-white")
 
-input_file = texture_folder / "black-slate-floor_2k_smoothness.png"
-output_file = texture_folder / "black-slate-floor_2k_metallic_smoothness.png"
+input_file = texture_folder / "Marble001_2K-JPG_Roughness.jpg"
+smoothness_file = texture_folder / "Marble001_2K-JPG_Smoothness.png"
+output_file = texture_folder / "Marble001_2K-JPG_Metallic_Smoothness.png"
 
-# Load the smoothness image as grayscale
-smoothness = Image.open(input_file).convert("L")
+# Convert roughness into smoothness
+roughness = Image.open(input_file).convert("L")
+smoothness = Image.eval(roughness, lambda pixel: 255 - pixel)
 
-# Create a black RGB image (non-metallic)
+# Create a non-metallic RGB image
 metallic = Image.new("RGB", smoothness.size, (0, 0, 0))
 
 # Store smoothness in the alpha channel
 metallic.putalpha(smoothness)
 
-# Save the combined texture
+# Save the packed texture
 metallic.save(output_file)
 
-print("Metallic and smoothness texture created successfully!")
-
+print("Marble smoothness texture created successfully!")
