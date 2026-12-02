@@ -72,7 +72,12 @@ func _ready() -> void:
 	layer = 20
 	root = Control.new()
 	root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	# PASS, not IGNORE: in Godot MOUSE_FILTER_IGNORE on a Control also stops all
+	# of its children from receiving mouse events, which made every HUD button
+	# (Begin, Continue, pause, journal, dialogue choices) unclickable. A PASS
+	# root lets those buttons work and still lets unhandled mouse motion reach
+	# the player's first-person look.
+	root.mouse_filter = Control.MOUSE_FILTER_PASS
 	root.theme = _build_theme()
 	add_child(root)
 	_build_hud()
