@@ -77,9 +77,64 @@ TWELVEND is being developed in Godot Engine and is configured for a mobile-frien
 - Physics: Jolt Physics
 - Platform focus: Mobile-ready development environment
 
+## Playable Slice — The House, Chapters 3–5
+
+The repository now contains a playable first-person slice, not only a layout
+blockout. It is launched from `game/main.tscn` (already set as the main scene).
+
+- Arrive at a monsoon tharavadu with twelve rooms and one outright lie.
+- Explore the four wings, the courtyard, the stairs and the upper archive.
+- Collect twelve memories and the documents behind them.
+- Solve the brass-key / iron-key chain and read the 1932 photograph.
+- At midnight, a thirteenth door opens in the north wall.
+- Meet the old man. Look at the photograph. Watch the house change.
+- Escape through the kitchen's rear door and take the boat.
+
+Everything in the slice is generated locally: the house is built from code in
+`game/world/house_builder.gd`, the UI is built in code in `game/ui/hud.gd`, and
+all textures, photographs and audio in `assets/generated/` were produced
+procedurally. `scenes/house/mansion/mansion.tscn` remains untouched as the
+architectural reference.
+
+### Controls
+
+| Input | Action |
+| --- | --- |
+| W A S D / left stick | Walk |
+| Shift / left stick click | Run |
+| Mouse / right stick | Look |
+| E / gamepad A | Interact |
+| F | Lantern on/off |
+| J | Journal |
+| Esc | Pause |
+
+In documents, scroll or use `+` / `−` to inspect a photograph. Number keys or
+the arrow keys select dialogue choices.
+
+### Running and testing
+
+```bash
+# play
+godot --path Version1
+
+# headless end-to-end smoke test (exits non-zero on failure)
+godot --headless --path Version1 res://tests/smoke.tscn
+```
+
+The smoke test plays the whole slice headlessly: title → twelve memories →
+midnight → thirteenth room → old man → Chapter 5 → chair key → rear door →
+boat ending. It also checks that floors hold, doorways fit the player capsule,
+the stairs can be climbed, the opened upper door can be walked through, every
+interactable can be reached with the 3 m ray from a real standing spot, and the
+yard and jetty are bounded.
+
 ## Development Status
 
-This repository currently contains the early game foundation and narrative materials for Version 1, including the project configuration and the underlying story structure. The project is positioned as a narrative-first horror experience with room-based exploration and mystery progression as central pillars.
+The early layout work (Days 1–16) is preserved in `Version1/docs/development/`.
+The current build replaces the blockout-only experience with the first playable
+vertical slice described above. Remaining work is content polish, audio mixing,
+controller focus polish and a mobile export pass; the narrative and puzzle chain
+are complete for Chapters 3–5.
 
 ## Daily Development Progress
 
@@ -113,9 +168,10 @@ TWELVEND aims to capture the feeling of being trapped in a place where every doo
 ## Getting Started
 
 1. Clone the repository.
-2. Open the project in Godot 4.7.
-3. Launch the `Version1` project.
-4. Explore the house, investigate the room layouts, and begin uncovering the truth behind the thirteenth room.
+2. Open the `Version1` project in Godot 4.7.
+3. Launch the project — `game/main.tscn` is the main scene.
+4. Choose **Begin** and explore the tharavadu. The journal tracks memories,
+   documents and objectives.
 
 ## Contribution
 
